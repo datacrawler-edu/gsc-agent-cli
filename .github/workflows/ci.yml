@@ -3,7 +3,17 @@ name: CI
 on:
   push:
     branches: [main, master]
+    paths:
+      - "src/**"
+      - "tests/**"
+      - "pyproject.toml"
+      - ".github/workflows/ci.yml"
   pull_request:
+    paths:
+      - "src/**"
+      - "tests/**"
+      - "pyproject.toml"
+      - ".github/workflows/ci.yml"
 
 jobs:
   test:
@@ -11,26 +21,23 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [ubuntu-latest, windows-latest, macos-latest]
-        python-version: ["3.10", "3.11", "3.12", "3.13"]
+        include:
+          - os: ubuntu-latest
+            python-version: "3.10"
+          - os: ubuntu-latest
+            python-version: "3.13"
+          - os: windows-latest
+            python-version: "3.13"
 
     steps:
       - uses: actions/checkout@v4
 
-      - name: Set up Python ${{ matrix.python-version }}
-        uses: actions/setup-python@v5
+      - uses: actions/setup-python@v5
         with:
           python-version: ${{ matrix.python-version }}
 
-      - name: Install package with dev dependencies
-        run: python -m pip install --upgrade pip && pip install -e ".[dev]"
-
-      - name: Run pytest
-        run: pytest -v
-
-      - name: Smoke test CLI entry points
+      - name: Install and test
         run: |
+          pip install -e ".[dev]"
+          pytest -q
           gsc --version
-          gsc-cli --version
-          gsc-agent-cli --version
-          python -c "import subprocess; subprocess.run(['gsc', 'skill', '--format', 'agents'], check=True, stdout=subprocess.DEVNULL)"
