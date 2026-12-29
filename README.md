@@ -29,7 +29,17 @@ If you already use an agent that has shell access, wrapping Google Search Consol
 
 ---
 
-## Install
+## Quick setup with your AI agent
+
+If you use Claude Code, Codex, OpenCode, Gemini CLI, or Cursor, you can copy and paste this prompt directly into your agent:
+
+```text
+Install gsc-agent-cli from https://github.com/datacrawler-edu/gsc-agent-cli.git (prefer `pipx install` or `uv tool install`, fall back to `pip install`), verify `gsc --version`, and configure its skill/instructions for this agent using `gsc skill`. Do not run `gsc auth login` yourself—once installed, show me the exact command to sign in with my Google Cloud `client_secret.json` and link me to docs/OAUTH_SETUP.md.
+```
+
+---
+
+## Manual install
 
 Requires **Python 3.10+**.
 
