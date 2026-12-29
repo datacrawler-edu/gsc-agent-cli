@@ -4,6 +4,8 @@ A local, read-only Google Search Console CLI built for people who work with codi
 
 You install it once on your machine, sign in with your own Google account, and let your agent query Search Console directly—traffic trends, period comparisons, URL index inspection, sitemaps, and CSV/Excel exports—without running a background server or giving anything write access to your properties.
 
+> **Guía en español:** [Google Search Console CLI para agentes de IA (alternativa ligera a MCP)](https://edudata.dev/blog/google-search-console-cli-agentes-ia-alternativa-mcp) en edudata.dev.
+
 ---
 
 ## Why a local CLI instead of an MCP?
@@ -17,6 +19,26 @@ If you already use an agent that has shell access, wrapping Google Search Consol
 - **Dead-simple debugging.** When something goes wrong (expired token, wrong property format, missing permission), you run the exact same command in your terminal and see the exact error right away.
 
 **When is an MCP still the right choice?** If you live inside a chat client that has no local shell—like standard Claude Desktop for non-technical workflows—an agent cannot run a CLI, so an MCP is the only path. For every terminal-capable agent, a CLI is lighter, faster to debug, and easier to compose.
+
+---
+
+## How much data can you pull? (Web UI vs. API vs. BigQuery)
+
+One of the biggest reasons to query Search Console through the API instead of exporting from the browser is escaping the **1,000-row ceiling** of the web interface:
+
+| | Search Console Web UI | `gsc-agent-cli` (API) | BigQuery Bulk Export |
+| --- | --- | --- | --- |
+| **Rows per query / export** | 1,000 rows | **25,000** by default, auto-paginated up to **100,000** (`--max-rows 100000`), or more via `--offset` / date chunks | Unlimited (full daily dump) |
+| **Combined dimensions** | One tab at a time | Full combinations (`query,page`, `query,page,country,device`, etc.) | Full combinations |
+| **Period comparisons** | Visual, capped at 1,000 rows | Parallel A vs. B deltas over up to **100,000 rows per period** | Custom SQL |
+| **URL index inspection** | One URL at a time | Single URL or batch (`--urls-file`) with compact `--summary` | Not included |
+| **History window** | 16 months | 16 months (1–3 day reporting lag) | From activation date onward |
+
+**Google's API limits—and when to use BigQuery instead:**
+- **16-month lookback:** the Search Analytics API serves the same 16-month history as the web UI.
+- **50,000 rows per day per search type:** Google's API can still cap very large single-day tables at 50,000 rows and aggregates rare/anonymized queries.
+- **URL Inspection quota:** Google enforces a per-property daily limit on the URL Inspection API (2,000 requests/day/property); use `--delay` on large `--urls-file` batches.
+- **When you need BigQuery:** if you operate a massive site consistently exceeding 50,000 rows per day and need raw, unsampled daily logs beyond the API ceiling, enable Google's official **Bulk Data Export to BigQuery**. For ~95% of real SEO audits and day-to-day agent work, jumping from 1,000 rows to 25,000–100,000 rows with `query,page` combinations gives you everything you need without maintaining a data warehouse.
 
 ---
 

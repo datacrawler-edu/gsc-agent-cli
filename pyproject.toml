@@ -50,6 +50,7 @@ dev = [
 [project.urls]
 Homepage = "https://github.com/datacrawler-edu/gsc-agent-cli"
 Repository = "https://github.com/datacrawler-edu/gsc-agent-cli"
+Documentation = "https://edudata.dev/blog/google-search-console-cli-agentes-ia-alternativa-mcp"
 Issues = "https://github.com/datacrawler-edu/gsc-agent-cli/issues"
 
 [project.scripts]
