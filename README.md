@@ -56,7 +56,7 @@ This exposes `gsc`, `gsc-cli`, `gsc-agent-cli`, and `python -m gsc_cli`.
 
 Each user brings their own free Google Cloud Desktop OAuth client—it takes about two minutes and avoids Google's OAuth app verification hurdles. If you prefer headless auth for servers or CI, Service Accounts are supported too.
 
-Full step-by-step instructions: **[`docs/OAUTH_SETUP.md`](docs/OAUTH_SETUP.md)**.
+Full visual walkthrough with screenshots: **[`docs/OAUTH_SETUP.md`](docs/OAUTH_SETUP.md)**.
 
 ### 2. Sign in from your terminal
 

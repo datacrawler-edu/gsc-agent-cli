@@ -18,24 +18,36 @@ This is free, takes about two minutes, and you only have to do it once.
 2. Open the project picker in the top-left bar, click **New Project**, name it something like `gsc-cli-personal`, and create it.
 
 ### 2. Enable the Search Console API
-1. Go to **APIs & Services → Library**.
+1. Go to **APIs & Services → Library** (or open [Google Search Console API](https://console.cloud.google.com/apis/library/searchconsole.googleapis.com) directly).
 2. Search for **Google Search Console API**.
 3. Click **Enable**.
 
-### 3. Configure the OAuth consent screen
-1. Open **Google Auth Platform** (or **APIs & Services → OAuth consent screen**).
-2. Choose **External** (for personal Gmail accounts) or **Internal** (if you are on Google Workspace and only need accounts inside your org).
-3. Fill in an app name (for example `gsc-cli`) and your contact email.
-4. Under **Audience / Test users**, add your own Google account email—plus any other Google accounts you plan to use via `--profile`.
+![Enable Google Search Console API in Google Cloud](images/01-enable-api.png)
+
+### 3. Configure the OAuth consent screen & test users
+1. Open **Google Auth Platform → Overview** (click **Get started** if you have not configured it on this project yet).
+2. Complete the 4-step **Project configuration** wizard:
+   - **App Information:** enter an app name (for example `gsc-agent-cli`) and your support email.
+   - **Audience:** choose **External** (for personal Gmail accounts) or **Internal** (for Google Workspace orgs).
+   - **Contact Information:** enter your email address.
+   - **Finish:** accept the policy and click **Create**.
+
+![Google Auth Platform initial project configuration](images/02-oauth-consent-setup.png)
+
+3. Next, go to **Google Auth Platform → Audience**, scroll to **Test users**, and click **+ Add users**. Add your own Google account email—plus any other Google accounts you plan to use via `--profile`.
+
+![Add your Google account under Test users in Google Auth Platform Audience](images/03-audience-test-users.png)
 
 > **Heads-up on Testing vs. Production mode:** Keeping your personal project in **Testing** mode means you do not have to go through Google's OAuth app verification review, with one catch: Google expires refresh tokens after 7 days, so you will occasionally re-run `gsc auth login`. If you want long-lived tokens on a personal project, you can switch to **Production** mode (Google will show an "unverified app" warning screen on login; click *Advanced → Go to...* since you own the app).
 
 ### 4. Create a Desktop OAuth client
-1. Go to **APIs & Services → Credentials** (or **Clients** under Google Auth Platform).
-2. Click **+ Create Credentials → OAuth client ID**.
+1. Go to **Google Auth Platform → Clients** (or **APIs & Services → Credentials**).
+2. Click **+ Create client** (or **+ Create Credentials → OAuth client ID**).
 3. Set **Application type** to **Desktop app**.
-4. Give it a name (e.g. `gsc-cli`) and click **Create**.
-5. Click **Download JSON** (usually saved as `client_secret_....json`).
+4. Give it a name (e.g. `gsc-agent-cli`) and click **Create**.
+5. In the confirmation dialog (or later from the client row's download icon), click **Download JSON**—usually saved as `client_secret_....json`.
+
+![Create Desktop app OAuth client ID in Google Auth Platform](images/04-create-oauth-client.png)
 
 ### 5. Sign in with `gsc`
 
