@@ -1,0 +1,65 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "gsc-agent-cli"
+version = "1.0.0"
+description = "Local, read-only Google Search Console CLI built for terminal workflows and AI coding agents."
+readme = "README.md"
+license = { file = "LICENSE" }
+requires-python = ">=3.10"
+keywords = [
+    "google-search-console",
+    "gsc",
+    "seo",
+    "cli",
+    "search-analytics",
+    "ai-agents",
+    "claude-code",
+]
+classifiers = [
+    "Development Status :: 5 - Production/Stable",
+    "Environment :: Console",
+    "Intended Audience :: Developers",
+    "Intended Audience :: Information Technology",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Internet :: WWW/HTTP",
+    "Topic :: Utilities",
+]
+dependencies = [
+    "google-api-python-client>=2.0.0",
+    "google-auth>=2.0.0",
+    "google-auth-httplib2>=0.1.0",
+    "google-auth-oauthlib>=1.0.0",
+    "httplib2>=0.22.0",
+    "openpyxl>=3.1.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0.0",
+]
+
+[project.urls]
+Homepage = "https://github.com/datacrawler-edu/gsc-agent-cli"
+Repository = "https://github.com/datacrawler-edu/gsc-agent-cli"
+Issues = "https://github.com/datacrawler-edu/gsc-agent-cli/issues"
+
+[project.scripts]
+gsc = "gsc_cli.cli:main"
+gsc-cli = "gsc_cli.cli:main"
+gsc-agent-cli = "gsc_cli.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]

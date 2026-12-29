@@ -1,0 +1,32 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.eggs/
+build/
+dist/
+.venv/
+venv/
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Credenciales y secretos locales (NUNCA subir a Git)
+client_secret*.json
+token*.json
+*service*account*.json
+credentials/
+.env
+.env.*
+
+# Exportaciones locales
+*.csv
+*.xlsx
+exports/
+
+# Editores / SO
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
